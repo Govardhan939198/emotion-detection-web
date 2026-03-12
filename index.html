@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+<title>Emotion Detection System</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(135deg,#4facfe,#00f2fe);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+padding:40px;
+border-radius:12px;
+width:350px;
+text-align:center;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+button{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:8px;
+background:#4facfe;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#3b8ce0;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+.hidden{
+display:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Emotion Detection</h2>
+
+<div id="menu">
+
+<button onclick="openText()">📝 Text Emotion</button>
+
+<button onclick="voiceEmotion()">🎤 Voice Emotion</button>
+
+<button onclick="accuracy()">📊 Dataset Accuracy</button>
+
+</div>
+
+<div id="textPage" class="hidden">
+
+<h3>Enter Text</h3>
+
+<input type="text" id="textInput" placeholder="Type something">
+
+<button onclick="analyze()">Analyze Emotion</button>
+
+<button onclick="back()">⬅ Back</button>
+
+<div id="result"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function openText(){
+
+document.getElementById("menu").style.display="none"
+document.getElementById("textPage").style.display="block"
+
+}
+
+function back(){
+
+document.getElementById("menu").style.display="block"
+document.getElementById("textPage").style.display="none"
+
+}
+
+function analyze(){
+
+let text=document.getElementById("textInput").value
+
+fetch("/text_emotion",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({text:text})
+})
+.then(res=>res.json())
+.then(data=>{
+
+document.getElementById("result").innerHTML=
+"Emotion: "+data.emotion+"<br>Confidence: "+data.confidence+"%"
+
+})
+
+}
+
+function voiceEmotion(){
+
+fetch("/voice_emotion")
+.then(res=>res.json())
+.then(data=>{
+
+alert("Detected Emotion: "+data.emotion)
+
+})
+
+}
+
+function accuracy(){
+
+fetch("/accuracy")
+.then(res=>res.json())
+.then(data=>{
+
+alert("Dataset Accuracy: "+data.accuracy+"%")
+
+})
+
+}
+
+</script>
+
+</body>
+
+</html>
